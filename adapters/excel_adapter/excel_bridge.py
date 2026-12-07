@@ -2,8 +2,8 @@ import json
 import sys
 from pathlib import Path
 
-if sys.platform == "darwin":
-    print(json.dumps({"ok": False, "error": "Excel adapter is not supported on macOS. The bridge uses Windows COM automation which is not available on Mac."}), file=sys.stderr)
+if sys.platform != "win32":
+    print(json.dumps({"ok": False, "error": f"Excel adapter is only supported on Windows. The bridge uses Windows COM automation, which is not available on this platform ({sys.platform})."}), file=sys.stderr)
     sys.exit(1)
 
 import argparse
