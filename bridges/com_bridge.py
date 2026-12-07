@@ -3,6 +3,11 @@ import json
 import subprocess
 import sys
 import traceback
+
+if sys.platform != "win32":
+    print(json.dumps({"ok": False, "error": f"This adapter needs Windows COM automation, which is not available on this platform ({sys.platform}). Use it on Windows, or on macOS where the adapter supports AppleScript."}), file=sys.stderr)
+    sys.exit(1)
+
 import winreg
 
 import pythoncom
