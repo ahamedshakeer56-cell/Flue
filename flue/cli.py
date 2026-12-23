@@ -9,7 +9,6 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 ALIASES = {
@@ -482,7 +481,7 @@ def cmd_where(_args):
 
     print(str(root))
     if folders:
-        print("")
+        print()
         print("Folders:")
         for name in folders:
             print(f"  {name}/")
@@ -1452,7 +1451,7 @@ def cmd_setup(args):
         ok = (cmd_install_agent_docs(setup_args) == 0) and ok
 
     info = flue_install_info()
-    print("")
+    print()
     print("Flue is installed. New agent sessions should discover it through the registered global instructions.")
     print(f"Use Flue with: {info['preferredCommand']}")
     if not info["flueOnPath"]:
@@ -1509,7 +1508,7 @@ def cmd_update(args):
         return 0
 
     after_version = installed_flue_version()
-    print("")
+    print()
     if args.docs_only:
         print("Refreshing Flue agent documentation...")
     elif before_version and after_version and before_version == after_version:
@@ -1758,7 +1757,7 @@ def print_start_summary():
     print(f"Use: {info['preferredCommand']}")
     if not info["flueOnPath"] or not info["scriptsDirOnPath"]:
         print(f"Fallback: {info['fallbackCommand']}")
-    print("")
+    print()
     print("Start here:")
     print("  setup      Do this first so detected agents can discover Flue.")
     print("  update     Upgrade Flue and refresh installed agent documentation.")

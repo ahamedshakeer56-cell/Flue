@@ -1,6 +1,5 @@
 import hou
 
-
 obj = hou.node("/obj")
 geo = obj.createNode("geo", node_name="creative_adapter_blue_sphere")
 

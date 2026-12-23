@@ -11,7 +11,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import hou
 
-
 MAX_BODY_BYTES = 1024 * 1024
 SESSION_NAME = "houdini"
 SESSION_FILE = "houdini.json"
@@ -45,7 +44,7 @@ def _write_session_file(port):
     os.makedirs(_session_dir(), exist_ok=True)
     payload = {
         "app": SESSION_NAME,
-        "url": "http://{}:{}/eval".format(HOST, port),
+        "url": f"http://{HOST}:{port}/eval",
         "host": HOST,
         "port": port,
         "token": _token,
@@ -194,7 +193,7 @@ def start_bridge():
 
     try:
         hou.ui.setStatusMessage(
-            "Creative Adapter Bridge listening on {}".format(_server.server_address[1])
+            f"Creative Adapter Bridge listening on {_server.server_address[1]}"
         )
     except Exception:
         pass

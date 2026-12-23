@@ -63,3 +63,15 @@ include = [
   "adapters",
   "adapters.*"
 ]
+
+[tool.ruff.lint.per-file-ignores]
+# Runs inside 3ds Max, including versions that embed Python 2.
+"adapters/3dsmax_adapter/inprocess/*" = ["UP", "B018"]
+# The bridges exist to run code sent by the agent.
+"adapters/*/*_bridge.py" = ["S102"]
+"adapters/*/addon/*" = ["S102"]
+"adapters/*/inprocess/*" = ["S102"]
+# The bridge that runs these scripts supplies `app`.
+"adapters/{excel,powerpoint,word}_adapter/examples/*" = ["F821"]
+# "3dsmax" is the product name.
+"adapters/3dsmax_adapter/{__init__,3dsmax_bridge}.py" = ["N999"]

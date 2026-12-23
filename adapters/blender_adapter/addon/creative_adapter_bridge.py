@@ -21,7 +21,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import bpy
 
-
 MAX_BODY_BYTES = 1024 * 1024
 SESSION_NAME = "blender"
 SESSION_FILE = "blender.json"

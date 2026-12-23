@@ -23,9 +23,9 @@ REPO = ADAPTER.parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(ADAPTER))
 
-import adjustments as adj  # noqa: E402
-import camera_raw_bridge as cr  # noqa: E402
-import finishing as fin  # noqa: E402
+import adjustments as adj
+import camera_raw_bridge as cr
+import finishing as fin
 
 BRIDGE = ADAPTER / "camera_raw_bridge.py"
 NODE = shutil.which("node")
