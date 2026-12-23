@@ -14,7 +14,6 @@ import traceback
 import pythoncom
 import win32com.client
 
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from bridges.com_bridge import connect_app

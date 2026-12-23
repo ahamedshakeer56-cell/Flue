@@ -13,7 +13,6 @@ import argparse
 import json
 import os
 import re
-import statistics
 import sys
 import time
 import urllib.error
@@ -21,9 +20,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from bridges import polling_bridge as pb  # noqa: E402
-from shared.photo_style import (  # noqa: E402
-    aggregate, describe, load_style, save_style, style_path, style_settings, PICK_ALIASES as PICKS,
+from bridges import polling_bridge as pb
+from shared.photo_style import (
+    PICK_ALIASES as PICKS,
+)
+from shared.photo_style import (
+    aggregate,
+    describe,
+    load_style,
+    save_style,
+    style_path,
+    style_settings,
 )
 
 APP = "Lightroom"
@@ -138,7 +145,7 @@ def build_parser():
 
     p = sub.add_parser("meta", parents=[c], help="meta [ID...] --rating N --pick/--label/--title/--caption/--add-kw/--rm-kw/--collection")
     p.add_argument("ids", nargs="*")
-    p.add_argument("--rating", type=int, choices=range(0, 6))
+    p.add_argument("--rating", type=int, choices=range(6))
     p.add_argument("--pick", choices=sorted(PICKS))
     p.add_argument("--label")
     p.add_argument("--title")

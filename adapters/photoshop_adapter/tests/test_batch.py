@@ -19,7 +19,7 @@ ADAPTER = HERE.parent
 sys.path.insert(0, str(ADAPTER.parents[1]))
 sys.path.insert(0, str(ADAPTER))
 
-import batch  # noqa: E402
+import batch
 
 BRIDGE = ADAPTER / "camera_raw_bridge.py"
 

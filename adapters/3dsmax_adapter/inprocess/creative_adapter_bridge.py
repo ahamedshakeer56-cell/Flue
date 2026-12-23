@@ -13,12 +13,12 @@ import types
 
 try:
     import BaseHTTPServer
-    import SocketServer
     import Queue
+    import SocketServer
 except ImportError:
     import http.server as BaseHTTPServer
-    import socketserver as SocketServer
     import queue as Queue
+    import socketserver as SocketServer
 
 try:
     basestring

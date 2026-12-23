@@ -42,7 +42,7 @@ from urllib.parse import parse_qs, urlparse
 if __package__ in (None, ""):  # run directly as the daemon entry point
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bridges.local_http_bridge import default_session_file  # noqa: E402
+from bridges.local_http_bridge import default_session_file
 
 PROTOCOL = 1
 DEFAULT_PORT = 47821

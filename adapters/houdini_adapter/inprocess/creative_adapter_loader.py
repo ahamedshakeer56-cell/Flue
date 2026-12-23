@@ -2,7 +2,6 @@ import importlib
 import sys
 import traceback
 
-
 try:
     previous = sys.modules.get("creative_adapter_bridge")
     if previous is not None and hasattr(previous, "stop_bridge"):

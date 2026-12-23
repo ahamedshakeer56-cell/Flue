@@ -1,6 +1,5 @@
 import MaxPlus
 
-
 script = r'''
 undo "Add blue box" on
 (

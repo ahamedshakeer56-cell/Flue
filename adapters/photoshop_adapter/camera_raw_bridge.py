@@ -28,12 +28,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from shared import photo_style as ps  # noqa: E402
+from shared import photo_style as ps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import adjustments as adj  # noqa: E402
-import batch as batch_mod  # noqa: E402
-import finishing as fin  # noqa: E402
+import adjustments as adj
+import batch as batch_mod
+import finishing as fin
 
 HERE = Path(__file__).resolve().parent
 COMMANDS = ("ctx", "open", "adjust", "crop", "grade", "skin", "face", "background", "sharpen", "batch", "acr", "shot", "save-as", "style", "eval")

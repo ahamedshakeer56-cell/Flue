@@ -28,7 +28,7 @@ ADAPTER = HERE.parent
 REPO = ADAPTER.parents[1]
 sys.path.insert(0, str(REPO))
 
-from bridges import polling_bridge as pb  # noqa: E402
+from bridges import polling_bridge as pb
 
 BRIDGE = ADAPTER / "figma_bridge.py"
 
